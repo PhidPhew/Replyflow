@@ -25,6 +25,10 @@ export default function Calculator() {
   const value = hours * rate;
   const plan = plans.find((p) => tickets <= p.max) ?? plans[2];
   const net = value - plan.price;
+  const perWeek = Math.round(hours / 4.3);
+  const weekly =
+    perWeek < 1 ? "less than an hour a week" : `about ${perWeek} hour${perWeek === 1 ? "" : "s"} a week`;
+  const worthIt = net > 0;
 
   return (
     <section id="calculator" className="bg-pine text-milk">
@@ -48,6 +52,12 @@ export default function Calculator() {
             <Slider label="Tickets Replyflow handles" value={share} min={30} max={75} step={5}
               onChange={setShare} display={`${share}%`}
               hint="Most stores land between 45% and 65% in the first month." />
+          </div>
+
+          {/* phones: the receipt sits below the sliders, so keep the total in view while dragging */}
+          <div className="sticky bottom-4 mt-10 flex items-baseline justify-between rounded-2xl border-2 border-pine bg-milk px-5 py-3 font-receipt text-pine shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] lg:hidden" aria-hidden="true">
+            <span className="font-bold">{worthIt ? "YOU KEEP" : "YOU'D LOSE"}</span>
+            <span className="tnum text-2xl font-bold">{money(Math.abs(net))}/mo</span>
           </div>
         </div>
 
@@ -75,11 +85,21 @@ export default function Calculator() {
             </dl>
             <p aria-hidden="true" className="mt-3 overflow-hidden whitespace-nowrap text-pine/50">------------------------------------------</p>
             <div className="mt-2 flex items-baseline justify-between gap-4">
-              <span className="font-bold">YOU KEEP</span>
-              <span className="tnum text-3xl font-bold">{money(net)}</span>
+              <span className="font-bold">{worthIt ? "YOU KEEP" : "YOU'D LOSE"}</span>
+              <motion.span
+                key={Math.round(net)}
+                initial={reduce ? false : { backgroundColor: "rgba(47,138,95,0.25)" }}
+                animate={{ backgroundColor: "rgba(47,138,95,0)" }}
+                transition={{ duration: 0.6 }}
+                className="tnum -mr-1 rounded px-1 text-3xl font-bold"
+              >
+                {money(Math.abs(net))}
+              </motion.span>
             </div>
             <p className="mt-1 text-right text-sm">
-              and about {Math.round(hours / 4.3)} hours a week
+              {worthIt
+                ? `and ${weekly}`
+                : "At this size, answering by hand is cheaper. Come back when you grow."}
             </p>
             <p className="mt-6 text-center text-[13px] leading-snug text-pine/70">
               Estimate only. Replyflow is a concept product and these numbers are illustrative.
@@ -112,7 +132,7 @@ function Slider(props: {
     <div>
       <div className="flex items-baseline justify-between gap-4">
         <label htmlFor={id} className="text-[17px] text-milk/85">{props.label}</label>
-        <output htmlFor={id} className="tnum text-2xl font-bold">{props.display}</output>
+        <output htmlFor={id} className="tnum shrink-0 whitespace-nowrap text-2xl font-bold">{props.display}</output>
       </div>
       <input id={id} type="range" min={props.min} max={props.max} step={props.step} value={props.value}
         onChange={(e) => props.onChange(Number(e.target.value))}

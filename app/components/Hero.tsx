@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 const REPLY =
-  "Hi Priya, your linen shirt left our studio on Thursday and DHL has it in Leipzig today. It should reach you on Monday. Your tracking number is JD0142 if you'd like to follow it. Thanks for waiting! Mira at Moss & Mane";
+  "Hi Priya, your linen shirt left our studio on Thursday and DHL has it in Leipzig today. It should reach you on Monday. Your tracking number is JD0142 if you'd like to follow it. Thanks for waiting!\n\nMira at Moss & Mane";
 
 const ORDER = [
   ["Order", "#4172, Linen camp shirt (M)"],
@@ -109,7 +109,7 @@ export default function Hero() {
             <p className="text-[13px] font-semibold text-ink">
               {stage < 2 ? "Reply" : stage === 2 ? "Drafting reply…" : "Reply, sent automatically (order status is on auto)"}
             </p>
-            <p className="mt-1.5 min-h-[7.5rem] text-[16px] leading-relaxed" aria-live="off">
+            <p className="mt-1.5 min-h-[9rem] whitespace-pre-line text-[16px] leading-relaxed" aria-live="off">
               {REPLY.slice(0, chars)}
               {stage === 2 && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-pine" />}
             </p>

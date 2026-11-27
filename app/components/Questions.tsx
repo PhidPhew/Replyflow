@@ -28,7 +28,7 @@ export default function Questions() {
         {topics.map((t, i) => (
           <div key={t.q} style={{ width: `${t.share}%`, background: shades[i] }}
             className={`flex items-center px-3 text-sm font-bold tnum ${i < 3 ? "text-milk" : "text-pine"} ${i ? "border-l-2 border-pine" : ""}`}>
-            <span className={t.share < 8 ? "sr-only" : ""}>{t.share}%</span>
+            <span className={t.share < 8 ? "sr-only" : t.share < 15 ? "sr-only sm:not-sr-only" : ""}>{t.share}%</span>
           </div>
         ))}
       </div>
