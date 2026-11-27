@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Replyflow design tokens (ธีม "ใบเสร็จ + ร้านค้าออนไลน์")
+  blush   = พื้นหลังหลัก ชมพูอ่อนแบบถุงช้อปปิ้งร้าน DTC
+  pine    = สีแบรนด์ ตัวหนังสือหลัก และพื้น section เครื่องคิดเลข
+  leaf    = สีสถานะ "ส่งแล้ว / ตอบเอง" เท่านั้น
+  milk    = การ์ด ticket และใบเสร็จ
+  rose    = เส้นขอบ / เส้นคั่น
+  ink     = ตัวหนังสือรอง
+  Courier Prime ใช้เฉพาะในใบเสร็จและข้อมูลออเดอร์ (เพราะมันคือกระดาษพิมพ์จริง)
+*/
+@theme {
+  --color-blush: #f7dfda;
+  --color-blush-deep: #efc9c2;
+  --color-pine: #12372a;
+  --color-pine-soft: #1d4a39;
+  --color-leaf: #2f8a5f;
+  --color-milk: #fffdfb;
+  --color-rose: #e3b9b1;
+  --color-ink: #4d5e56;
+
+  --font-sans: var(--font-gabarito), system-ui, sans-serif;
+  --font-receipt: var(--font-courier), ui-monospace, monospace;
+}
+
+html { scroll-padding-top: 5rem; }
+
+body {
+  background: var(--color-blush);
+  color: var(--color-pine);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ขอบใบเสร็จหยักแบบฉีก */
+.torn-bottom {
+  --z: 10px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+  padding-bottom: calc(var(--z) + 1.5rem);
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-milk) 25%, transparent);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--color-blush);
+  border: 3px solid var(--color-pine);
+  box-shadow: 0 0 0 2px var(--color-blush);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 999px;
+  background: var(--color-blush);
+  border: 3px solid var(--color-pine);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
